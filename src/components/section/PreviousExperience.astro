@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import Container from "@/components/shared/Container.astro";
+import Link from "@/components/shared/Link.astro";
+import Work from "@/assets/briefcase.png";
+import EduUni from "@/assets/edu-uni.png";
+import { PLACEHOLDER_RESUME_LINK } from "@/lib/constants";
+
+const resumeLink =
+  import.meta.env.PUBLIC_RESUME_LINK || PLACEHOLDER_RESUME_LINK;
+
+const iconHeight = 32;
+const workWidth = Math.round((iconHeight * Work.width) / Work.height);
+const eduWidth = Math.round((iconHeight * EduUni.width) / EduUni.height);
+---
+
+<div id="previous">
+  <Container class="my-5 sm:my-6">
+    <div class="surface">
+      <p class="section-label">Previously</p>
+      <div class="mt-5 flex flex-col divide-y divide-purple-200/70 dark:divide-purple-800/60">
+        <div class="flex items-start gap-4 pb-5">
+          <div class="icon-tile">
+            <Image
+              src={Work}
+              alt="work experience"
+              width={workWidth}
+              height={iconHeight}
+              densities={[1, 2]}
+              class="h-8 w-auto"
+            />
+          </div>
+          <p class="body-text text-foreground/90">Worked as <span class="font-semibold">full stack developer</span> at <span class="font-semibold">Tata Consultancy Services (TCS),</span> <span class="italic">Gandhinagar, Gujarat</span> during period of <span class="font-semibold">Aug 2021 - Feb 2026.</span></p>
+        </div>
+        <div class="flex items-start gap-4 pt-5">
+          <div class="icon-tile">
+            <Image
+              src={EduUni}
+              alt="university education"
+              width={eduWidth}
+              height={iconHeight}
+              densities={[1, 2]}
+              class="h-8 w-auto"
+            />
+          </div>
+          <p class="body-text text-foreground/90">Received degree in <span class="font-semibold">Bachelor's of Engineering, Information Technology</span> from <span class="font-semibold">Gujarat Technological University,</span> Aditya Silver Oak institute Of Technology, in <span class="font-semibold">2020.</span></p>
+        </div>
+      </div>
+      <p class="muted-text mt-5">
+        More details are in my <Link href={resumeLink} target="_blank">resume.</Link>
+      </p>
+    </div>
+  </Container>
+</div>
