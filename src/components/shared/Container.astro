@@ -1,0 +1,15 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<div class="flex justify-center">
+  <div class="w-full lg:w-[60%]">
+    <div class:list={["mx-4 sm:mx-10", className]}>
+      <slot />
+    </div>
+  </div>
+</div>
